@@ -1,0 +1,188 @@
+/* Reset and basic styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, Arial, sans-serif;
+}
+
+body {
+  background-color: #1a1f2b;
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Top Bar */
+.topbar {
+  background-color: #101420;
+  padding: 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topbar h1 {
+  font-size: 1.6rem;
+  color: #f5f5f5;
+}
+
+.controls-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background-color: #2b2f3a;
+  border: none;
+  color: #e0e0e0;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background-color: #3a3f52;
+}
+
+.btn.primary {
+  background-color: #4a90e2;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background-color: #3570c0;
+}
+
+.file-btn input {
+  display: none;
+}
+
+/* Workspace */
+.workspace {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Canvas */
+.canvas-wrap {
+  flex: 2;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f131f;
+  overflow: hidden;
+}
+
+canvas {
+  max-width: 100%;
+  max-height: 100%;
+  border: 2px solid #2b2f3a;
+  border-radius: 8px;
+}
+
+/* Crop Overlay */
+.crop-overlay {
+  position: absolute;
+  border: 2px dashed #4a90e2;
+  background-color: rgba(74, 144, 226, 0.2);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.crop-overlay.hidden {
+  display: none;
+}
+
+/* Sidebar */
+.sidebar {
+  flex: 1;
+  background-color: #1a1f2b;
+  padding: 16px;
+  overflow-y: auto;
+  border-left: 2px solid #2b2f3a;
+}
+
+.sidebar h2, .sidebar h3 {
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.control {
+  margin-bottom: 12px;
+}
+
+.control label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.control input[type="range"] {
+  width: 100%;
+}
+
+/* Filter and Transform buttons */
+.buttons-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn.small {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
+
+/* Muted text */
+.muted {
+  color: #999;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+/* Footer */
+.footer {
+  background-color: #101420;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+/* Scrollbar for sidebar */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #4a90e2;
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #1a1f2b;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .workspace {
+    flex-direction: column;
+  }
+  .sidebar {
+    flex: none;
+    height: 300px;
+    border-left: none;
+    border-top: 2px solid #2b2f3a;
+  }
+}
